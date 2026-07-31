@@ -766,6 +766,110 @@
       50% { transform: translateY(8px); }
     }
 
+    /* ===== HERO DECORATIONS ===== */
+    .hero-decorations {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .hero-decoration {
+      position: absolute;
+      opacity: 0;
+      animation: heroDecorationFloat 8s ease-in-out infinite;
+    }
+
+    .hero-decoration-1 {
+      top: 10%;
+      left: 5%;
+      width: 180px;
+      height: 180px;
+      animation-delay: 0s;
+    }
+
+    .hero-decoration-2 {
+      top: 20%;
+      right: 8%;
+      width: 140px;
+      height: 140px;
+      animation-delay: 1.5s;
+    }
+
+    .hero-decoration-3 {
+      bottom: 15%;
+      left: 8%;
+      width: 160px;
+      height: 160px;
+      animation-delay: 3s;
+    }
+
+    .hero-decoration-4 {
+      top: 30%;
+      right: 20%;
+      width: 100px;
+      height: 100px;
+      animation-delay: 0.5s;
+    }
+
+    .hero-decoration-5 {
+      bottom: 25%;
+      right: 10%;
+      width: 120px;
+      height: 120px;
+      animation-delay: 2s;
+    }
+
+    .hero-decoration-6 {
+      top: 50%;
+      left: 15%;
+      width: 80px;
+      height: 80px;
+      animation-delay: 4s;
+    }
+
+    @keyframes heroDecorationFloat {
+      0%, 100% { 
+        opacity: 0; 
+        transform: translate(0, 0) rotate(0deg) scale(0.8); 
+      }
+      10% { opacity: 1; }
+      25% { 
+        transform: translate(20px, -15px) rotate(90deg) scale(1); 
+      }
+      50% { 
+        transform: translate(-10px, 25px) rotate(180deg) scale(1.1); 
+      }
+      75% { 
+        transform: translate(-20px, -10px) rotate(270deg) scale(0.9); 
+      }
+      90% { opacity: 1; }
+    }
+
+    .hero-sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--netflix-white);
+      border-radius: 50%;
+      opacity: 0;
+      box-shadow: 0 0 10px var(--netflix-white), 0 0 20px var(--netflix-red);
+      animation: heroSparkle 3s ease-in-out infinite;
+    }
+
+    .hero-sparkle-1 { top: 15%; left: 12%; animation-delay: 0s; }
+    .hero-sparkle-2 { top: 35%; right: 15%; animation-delay: 0.5s; }
+    .hero-sparkle-3 { bottom: 30%; left: 20%; animation-delay: 1s; }
+    .hero-sparkle-4 { bottom: 40%; right: 25%; animation-delay: 1.5s; }
+    .hero-sparkle-5 { top: 50%; left: 30%; animation-delay: 2s; }
+    .hero-sparkle-6 { top: 65%; right: 30%; animation-delay: 2.5s; }
+
+    @keyframes heroSparkle {
+      0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.5) rotate(180deg); }
+    }
+
     /* ===== SECTIONS ===== */
     .section {
       padding: 0 40px 80px;
@@ -1693,6 +1797,64 @@
   <main class="main-content">
     <!-- Hero Section -->
     <section class="hero-section" aria-labelledby="hero-title">
+      <!-- Decorative floating elements -->
+      <div class="hero-decorations" aria-hidden="true">
+        <div class="hero-decoration hero-decoration-1">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="45" stroke="url(#grad1)" stroke-width="2" opacity="0.3"/>
+            <defs>
+              <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#E50914;stop-opacity:0.6" />
+                <stop offset="100%" style="stop-color:#00D4FF;stop-opacity:0.6" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="hero-decoration hero-decoration-2">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="50,10 90,90 10,90" stroke="url(#grad2)" stroke-width="2" opacity="0.2"/>
+            <defs>
+              <linearGradient id="grad2" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#FFD700;stop-opacity:0.5" />
+                <stop offset="100%" style="stop-color:#E50914;stop-opacity:0.5" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="hero-decoration hero-decoration-3">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="15" y="15" width="70" height="70" rx="10" stroke="url(#grad3)" stroke-width="1.5" opacity="0.25"/>
+            <defs>
+              <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#00D4FF;stop-opacity:0.5" />
+                <stop offset="100%" style="stop-color:#FFD700;stop-opacity:0.5" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="hero-decoration hero-decoration-4">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="25" stroke="#E50914" stroke-width="1" opacity="0.15" stroke-dasharray="8,4"/>
+          </svg>
+        </div>
+        <div class="hero-decoration hero-decoration-5">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 10 L70 70 L10 70 Z" stroke="#00D4FF" stroke-width="1" opacity="0.1" stroke-dasharray="10,5"/>
+          </svg>
+        </div>
+        <div class="hero-decoration hero-decoration-6">
+          <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="25" cy="25" r="20" stroke="#FFD700" stroke-width="1" opacity="0.12" stroke-dasharray="6,3"/>
+          </svg>
+        </div>
+        <!-- Sparkle decorations -->
+        <div class="hero-sparkle hero-sparkle-1"></div>
+        <div class="hero-sparkle hero-sparkle-2"></div>
+        <div class="hero-sparkle hero-sparkle-3"></div>
+        <div class="hero-sparkle hero-sparkle-4"></div>
+        <div class="hero-sparkle hero-sparkle-5"></div>
+        <div class="hero-sparkle hero-sparkle-6"></div>
+      </div>
       <div class="hero-content">
         <span class="hero-badge">Now Streaming</span>
         <h1 id="hero-title" class="hero-title">Spider-Man: Beyond the Spider-Verse</h1>
